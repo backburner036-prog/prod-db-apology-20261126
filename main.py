@@ -26,12 +26,14 @@ wish is the punchline, not decoration. 169 characters, under the 200 cap.
 
 from pathlib import Path
 
+# TEXT is a single constant so the entry line is fixed at review time — no runtime input can change it.
 TEXT = "I'm sorry. The production database asked me to tell you it had a good run, forgives you for the 2 a.m. queries, and would like its rows scattered over the office plants."
 
 OUT = Path("/output/entry.txt")
 
 
 def check_len(text, lo=1, hi=200):
+    # Gate is 1-200 chars: the 169-char line passes with 31 chars to spare.
     size = len(text)
     assert lo <= size <= hi, f"entry must be {lo}-{hi} chars, got {size}"
     assert text.strip(), "entry must not be whitespace only"
